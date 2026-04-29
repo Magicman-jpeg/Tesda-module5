@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TESDA Module 5 – Using Hand Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0052CC;
+            --dark-blue: #003A99;
+            --accent-orange: #FF6B35;
+            --light-bg: #F8F9FA;
+            --dark-text: #1A1A1A;
+            --grey-text: #545454;
+            --border-grey: #E0E0E0;
+            --success-green: #2D8659;
+            --warning-red: #C1272D;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #F8F9FA 0%, #EEF2F5 100%);
+            color: var(--dark-text);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 107, 53, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .source {
+            font-size: 0.95em;
+            opacity: 0.95;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            margin-top: 15px;
+            opacity: 0.92;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 50px 40px;
+        }
+
+        /* Section Styles */
+        section {
+            margin-bottom: 45px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-number {
+            display: inline-block;
+            background: var(--accent-orange);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-right: 12px;
+            font-size: 0.9em;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            border-bottom: 3px solid var(--accent-orange);
+            padding-bottom: 12px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: var(--dark-blue);
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .learning-objective {
+            background: linear-gradient(135deg, #F0F4FF 0%, #FFF4E6 100%);
+            border-left: 5px solid var(--primary-blue);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            font-weight: 500;
+            color: var(--dark-blue);
+        }
+
+        .learning-objective strong {
+            color: var(--primary-blue);
+            font-size: 1.05em;
+        }
+
+        /* Lists */
+        ul {
+            margin: 15px 0 15px 20px;
+            list-style-position: outside;
+        }
+
+        ul li {
+            margin-bottom: 10px;
+            color: var(--grey-text);
+            padding-left: 10px;
+        }
+
+        ul li strong {
+            color: var(--dark-blue);
+        }
+
+        /* Cards for Tools */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .tool-card {
+            background: white;
+            border: 2px solid var(--border-grey);
+            border-radius: 8px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--accent-orange));
+        }
+
+        .tool-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: 0 4px 15px rgba(0, 82, 204, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .tool-card h4 {
+            color: var(--primary-blue);
+            font-size: 1.1em;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .tool-card p {
+            color: var(--grey-text);
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        /* Checklist Style */
+        .checklist {
+            background: #F5F5F5;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: white;
+            border-radius: 4px;
+        }
+
+        .checklist-item::before {
+            content: '✓';
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--success-green);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 12px;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .checklist-item span {
+            color: var(--grey-text);
+            line-height: 1.5;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: #FEF3CD;
+            border-left: 5px solid var(--warning-red);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .warning-box::before {
+            content: '⚠';
+            font-size: 1.5em;
+            margin-right: 15px;
+            color: var(--warning-red);
+        }
+
+        .warning-box p {
+            color: var(--dark-text);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        /* Success Box */
+        .success-box {
+            background: #D4EDDA;
+            border-left: 5px solid var(--success-green);
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 4px;
+            color: var(--success-green);
+            font-weight: 500;
+        }
+
+        /* Intro Text */
+        .intro-text {
+            font-size: 1.05em;
+            line-height: 1.8;
+            color: var(--grey-text);
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #F9F9F9;
+            border-radius: 4px;
+            border-left: 4px solid var(--accent-orange);
+        }
+
+        /* Summary Section */
+        .summary-section {
+            background: linear-gradient(135deg, #E8F0FF 0%, #FFF9E8 100%);
+            border-radius: 8px;
+            padding: 30px;
+            margin: 30px 0;
+        }
+
+        .summary-section h3 {
+            color: var(--primary-blue);
+        }
+
+        /* Conclusion */
+        .conclusion {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--dark-blue) 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .conclusion h2 {
+            color: white;
+            border-bottom-color: var(--accent-orange);
+        }
+
+        .conclusion p {
+            font-size: 1.05em;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+
+        /* Footer */
+        footer {
+            background: #F8F9FA;
+            padding: 30px 40px;
+            text-align: center;
+            color: var(--grey-text);
+            font-size: 0.9em;
+            border-top: 1px solid var(--border-grey);
+        }
+
+        footer p {
+            margin: 8px 0;
+        }
+
+        footer strong {
+            color: var(--primary-blue);
+        }
+
+        /* Table Style */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        table thead {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border-grey);
+        }
+
+        table tbody tr:hover {
+            background: #F5F5F5;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            h2 {
+                font-size: 1.5em;
+            }
+
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-number {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .container {
+                box-shadow: none;
+                max-width: 100%;
+            }
+
+            section {
+                page-break-inside: avoid;
+            }
+
+            h2, h3 {
+                page-break-after: avoid;
+            }
+
+            ul {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>Using Hand Tools</h1>
+            <p class="source">TESDA Module 5</p>
+            <p class="subtitle">Technical Education and Skills Development Authority</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Introduction -->
+            <section id="introduction">
+                <h2><span class="section-number">Intro</span>Introduction</h2>
+                
+                <p class="intro-text">
+                    Hand tools are fundamental to computer systems servicing and maintenance. They are the primary instruments used by technicians to diagnose, repair, assemble, and maintain computer hardware and components.
+                </p>
+
+                <h3>Why Hand Tools Matter</h3>
+                <ul>
+                    <li><strong>Effective Repairs:</strong> Proper tools enable precise and efficient troubleshooting and repair of computer systems.</li>
+                    <li><strong>Maintenance Quality:</strong> Using appropriate tools ensures high-quality maintenance and extends equipment lifespan.</li>
+                    <li><strong>Operational Efficiency:</strong> Well-maintained tools and proper technique reduce downtime and service duration.</li>
+                    <li><strong>Service Quality:</strong> Professional tool use reflects competence and builds customer confidence in service delivery.</li>
+                    <li><strong>Safety & Protection:</strong> Correct tool selection prevents damage to delicate components and protects the technician.</li>
+                </ul>
+
+                <div class="success-box">
+                    ✓ Investing in quality hand tools and maintaining them properly is essential for professional computer systems servicing.
+                </div>
+            </section>
+
+            <!-- Common Hand Tools Overview -->
+            <section id="common-tools">
+                <h2><span class="section-number">1</span>Common Hand Tools in Computer Servicing</h2>
+                
+                <p class="intro-text">
+                    A well-equipped technician understands the purpose, proper use, and maintenance of each tool in their arsenal. Below are the primary tools used in computer systems servicing.
+                </p>
+
+                <div class="tools-grid">
+                    <div class="tool-card">
+                        <h4>Screwdrivers</h4>
+                        <p><strong>Flathead:</strong> For slotted screws on computer cases, drives, and panels.</p>
+                        <p><strong>Phillips:</strong> For cross-slot screws (most common in computer hardware).</p>
+                        <p><strong>Purpose:</strong> Assembly and disassembly of computer components.</p>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Pliers & Cutters</h4>
+                        <p><strong>Long-nose (Needle-nose):</strong> Gripping small components and wires in tight spaces.</p>
+                        <p><strong>Cutting Pliers:</strong> Cutting wires and removing components safely.</p>
+                        <p><strong>Purpose:</strong> Bending, gripping, and cutting delicate wires and components.</p>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Tweezers & Picks</h4>
+                        <p><strong>Anti-static Tweezers:</strong> Handling small, sensitive components.</p>
+                        <p><strong>Picks:</strong> Precise placement and adjustment of tiny parts.</p>
+                        <p><strong>Purpose:</strong> Delicate tasks on circuit boards and micro-components.</p>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Multimeter</h4>
+                        <p><strong>Voltage Measurement:</strong> Testing power supply and circuit conditions.</p>
+                        <p><strong>Current & Resistance:</strong> Diagnosing electrical faults.</p>
+                        <p><strong>Purpose:</strong> Essential diagnostic tool for troubleshooting electrical issues.</p>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Additional Tools</h4>
+                        <p><strong>Punches & Wrenches:</strong> Specialized assembly tasks.</p>
+                        <p><strong>Files:</strong> Finishing and smoothing surfaces.</p>
+                        <p><strong>Purpose:</strong> Supporting specialized servicing activities.</p>
+                    </div>
+
+                    <div class="tool-card">
+                        <h4>Safety Equipment</h4>
+                        <p><strong>Anti-static Wrist Strap:</strong> Protecting components from ESD.</p>
+                        <p><strong>Gloves & Eyewear:</strong> Personal protection during servicing.</p>
+                        <p><strong>Purpose:</strong> Ensuring both component and technician safety.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LO 1.1: Planning and Preparing -->
+            <section id="lo-1-1">
+                <h2><span class="section-number">LO 1.1</span>Planning and Preparing for Tasks</h2>
+                
+                <div class="learning-objective">
+                    <strong>Learning Objective 1.1:</strong> Understand the importance of planning and preparing for work with hand tools, including task identification, requirement assessment, and appropriate tool selection.
+                </div>
+
+                <h3>Key Principles</h3>
+                <ul>
+                    <li><strong>Task Planning:</strong> Identify the specific repair or maintenance task clearly before beginning work.</li>
+                    <li><strong>Requirement Assessment:</strong> Evaluate what tools and resources are needed for successful task completion.</li>
+                    <li><strong>Tool Selection:</strong> Choose the appropriate tools for each specific task to ensure efficiency and safety.</li>
+                </ul>
+
+                <h3>Tools by Function</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Primary Tools</th>
+                            <th>Purpose</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Adjusting</strong></td>
+                            <td>Screwdrivers, Wrenches</td>
+                            <td>Fine-tuning and calibration</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Dismantling</strong></td>
+                            <td>Screwdrivers, Pliers, Cutters</td>
+                            <td>Disassembly of components</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Assembling</strong></td>
+                            <td>Screwdrivers, Wrenches, Picks</td>
+                            <td>Component assembly and installation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Finishing</strong></td>
+                            <td>Files, Smoothing tools</td>
+                            <td>Surface preparation and finishing</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cutting</strong></td>
+                            <td>Cutting Pliers, Snips</td>
+                            <td>Wire and cable cutting</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Essential Tool Set for Computer Servicing</h3>
+                <div class="checklist">
+                    <div class="checklist-item"><span>Flathead Screwdriver (multiple sizes)</span></div>
+                    <div class="checklist-item"><span>Phillips Screwdriver (multiple sizes)</span></div>
+                    <div class="checklist-item"><span>Long-nose Pliers</span></div>
+                    <div class="checklist-item"><span>Cutting Pliers</span></div>
+                    <div class="checklist-item"><span>Anti-static Tweezers</span></div>
+                    <div class="checklist-item"><span>Multimeter (Digital)</span></div>
+                    <div class="checklist-item"><span>Anti-static Wrist Strap</span></div>
+                    <div class="checklist-item"><span>Wrenches (metric and imperial sets)</span></div>
+                    <div class="checklist-item"><span>Punches and Picks</span></div>
+                    <div class="checklist-item"><span>Files (assorted)</span></div>
+                </div>
+
+                <h3>Task Preparation Checklist</h3>
+                <div class="checklist">
+                    <div class="checklist-item"><span><strong>Inspect all tools:</strong> Check for damage, wear, or malfunction before use</span></div>
+                    <div class="checklist-item"><span><strong>Organize workspace:</strong> Ensure adequate lighting, clean bench space, and organized tool access</span></div>
+                    <div class="checklist-item"><span><strong>Review task requirements:</strong> Understand the repair/maintenance procedure fully</span></div>
+                    <div class="checklist-item"><span><strong>Gather necessary tools:</strong> Have all required tools at hand before starting</span></div>
+                    <div class="checklist-item"><span><strong>Apply safety precautions:</strong> Wear PPE, use anti-static measures, follow company safety procedures</span></div>
+                    <div class="checklist-item"><span><strong>Document the task:</strong> Keep records of tools used and work performed</span></div>
+                </div>
+            </section>
+
+            <!-- LO 1.2: Preparing Hand Tools -->
+            <section id="lo-1-2">
+                <h2><span class="section-number">LO 1.2</span>Preparing Hand Tools</h2>
+                
+                <div class="learning-objective">
+                    <strong>Learning Objective 1.2:</strong> Inspect and evaluate hand tools for suitability, identify faulty tools, and follow proper procedures for reporting, disposal, and maintenance.
+                </div>
+
+                <h3>Tool Inspection Procedure</h3>
+                <p class="intro-text">
+                    Before every use, tools must be inspected to ensure they are safe and functional. A compromised tool can damage equipment or injure the technician.
+                </p>
+
+                <h3>Inspection Checklist</h3>
+                <div class="checklist">
+                    <div class="checklist-item"><span><strong>Visible Damage:</strong> Check for cracks, bends, breaks, or deformation</span></div>
+                    <div class="checklist-item"><span><strong>Wear and Tear:</strong> Look for rust, corrosion, or worn tips/handles</span></div>
+                    <div class="checklist-item"><span><strong>Functional Test:</strong> Test screwdrivers for grip, pliers for smooth operation, electrical tools for proper function</span></div>
+                    <div class="checklist-item"><span><strong>Cleanliness:</strong> Ensure tools are free from dirt, dust, and contamination</span></div>
+                    <div class="checklist-item"><span><strong>Safety Features:</strong> Verify handles are intact, no sharp edges exist, and safety features are operational</span></div>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>DO NOT USE:</strong> Any tool that fails inspection. Mark unsafe tools with "DO NOT USE" tags and remove them from service immediately.</p>
+                </div>
+
+                <h3>Faulty Tool Management</h3>
+                <ul>
+                    <li><strong>Identification:</strong> Clearly identify faulty tools using "DO NOT USE" labels or tags.</li>
+                    <li><strong>Segregation:</strong> Isolate faulty tools from the regular tool inventory to prevent accidental use.</li>
+                    <li><strong>Reporting:</strong> Follow company procedures to report tool defects to supervisors or maintenance personnel.</li>
+                    <li><strong>Documentation:</strong> Record the issue, date discovered, and actions taken (repair, disposal, replacement).</li>
+                    <li><strong>Disposal/Repair:</strong> Follow company procedures for:
+                        <ul style="margin-top: 10px;">
+                            <li>Sending tools for professional repair</li>
+                            <li>Proper disposal of irreparable tools</li>
+                            <li>Replacement of critical tools</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Tool Inventory and Maintenance Procedures</h3>
+                <ul>
+                    <li><strong>Regular Inspections:</strong> Conduct systematic inspections of all tools on a scheduled basis (weekly, monthly as per company policy).</li>
+                    <li><strong>Maintenance Log:</strong> Keep detailed records of inspections, maintenance performed, and issues identified.</li>
+                    <li><strong>Storage Protocol:</strong> Maintain proper storage conditions to prevent deterioration.</li>
+                    <li><strong>Scheduled Maintenance:</strong> Perform preventive maintenance based on manufacturer recommendations and tool usage frequency.</li>
+                    <li><strong>Inventory Tracking:</strong> Monitor tool inventory to ensure all tools are accounted for and properly stored.</li>
+                </ul>
+
+                <div class="success-box">
+                    ✓ Regular tool inspection is a crucial preventive measure that protects both equipment and personnel safety.
+                </div>
+            </section>
+
+            <!-- LO 1.3: Using Appropriate Hand Tools -->
+            <section id="lo-1-3">
+                <h2><span class="section-number">LO 1.3</span>Using Appropriate Hand Tools and Test Equipment</h2>
+                
+                <div class="learning-objective">
+                    <strong>Learning Objective 1.3:</strong> Demonstrate proper use of hand tools and test equipment, apply safety procedures, use appropriate PPE, and identify and report malfunctions.
+                </div>
+
+                <h3>Correct Tool Use</h3>
+                <p class="intro-text">
+                    The correct use of tools ensures efficiency, prevents damage to components, and maintains a safe working environment. Each tool has a specific intended use and proper technique.
+                </p>
+
+                <h3>Tool-Specific Safety Guidelines</h3>
+                <ul>
+                    <li><strong>Screwdrivers:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Match the screw head size precisely (correct size prevents damage)</li>
+                            <li>Apply steady, controlled pressure—avoid excessive force</li>
+                            <li>Hold the tool at the correct angle to prevent slipping</li>
+                            <li>Keep hands clear of the tip and work area</li>
+                        </ul>
+                    </li>
+                    <li><strong>Pliers and Cutters:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Use appropriate plier type for the task (needle-nose for small components)</li>
+                            <li>Avoid using pliers on high-voltage circuits without proper precautions</li>
+                            <li>Ensure cutting edges are sharp for clean cuts</li>
+                            <li>Keep fingers away from cutting edges during operation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Tweezers and Picks:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Use anti-static tweezers on sensitive components</li>
+                            <li>Maintain steady hand control for delicate placements</li>
+                            <li>Avoid applying excessive pressure that could bend or damage components</li>
+                        </ul>
+                    </li>
+                    <li><strong>Multimeter:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Select the correct measurement mode (voltage, current, resistance)</li>
+                            <li>Use proper probe placement on test points</li>
+                            <li>Follow electrical safety procedures when testing live circuits</li>
+                            <li>Verify meter functionality before and after use</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Personal Protective Equipment (PPE)</h3>
+                <div class="checklist">
+                    <div class="checklist-item"><span><strong>Safety Gloves:</strong> Protect hands from sharp edges, chemicals, and electrical hazards</span></div>
+                    <div class="checklist-item"><span><strong>Safety Eyewear:</strong> Protect eyes from dust, small particles, and potential projectiles</span></div>
+                    <div class="checklist-item"><span><strong>Work Apron/Overall:</strong> Protect clothing and body from dirt, spills, and minor hazards</span></div>
+                    <div class="checklist-item"><span><strong>Anti-static Wrist Strap:</strong> Protect sensitive components from electrostatic discharge (ESD)</span></div>
+                </div>
+
+                <div class="warning-box">
+                    <p><strong>Safety Priority:</strong> Always wear appropriate PPE for the task at hand. Never compromise on safety to save time.</p>
+                </div>
+
+                <h3>Identifying and Reporting Malfunctions</h3>
+                <ul>
+                    <li><strong>Recognize Irregularities:</strong> Watch for signs of tool malfunction during use:
+                        <ul style="margin-top: 10px;">
+                            <li>Unusual sounds or resistance</li>
+                            <li>Loss of power or functionality</li>
+                            <li>Unexpected tool behavior</li>
+                            <li>Physical damage appearing during use</li>
+                        </ul>
+                    </li>
+                    <li><strong>Immediate Action:</strong> Stop work immediately if malfunction is suspected and remove the tool from service.</li>
+                    <li><strong>Prompt Reporting:</strong> Report issues to supervisors or maintenance personnel without delay.</li>
+                    <li><strong>Documentation:</strong> Complete incident report forms describing:
+                        <ul style="margin-top: 10px;">
+                            <li>Which tool experienced malfunction</li>
+                            <li>What symptoms were observed</li>
+                            <li>When the issue was discovered</li>
+                            <li>Remedial actions taken</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <div class="success-box">
+                    ✓ Proper tool use combined with vigilant safety awareness ensures efficient, safe, and professional computer servicing.
+                </div>
+            </section>
+
+            <!-- LO 1.4: Maintaining Hand Tools -->
+            <section id="lo-1-4">
+                <h2><span class="section-number">LO 1.4</span>Maintaining Hand Tools</h2>
+                
+                <div class="learning-objective">
+                    <strong>Learning Objective 1.4:</strong> Implement comprehensive tool maintenance practices including cleaning, lubrication, adjustment, repair, and proper storage to extend tool lifespan and ensure safety.
+                </div>
+
+                <h3>The Importance of Tool Maintenance</h3>
+                <p class="intro-text">
+                    Regular maintenance extends tool lifespan, ensures reliable performance, prevents unexpected failures, and maintains a safe working environment. Well-maintained tools reflect professional standards and reduce total cost of ownership.
+                </p>
+
+                <h3>Handling Practices</h3>
+                <div class="checklist">
+                    <div class="checklist-item"><span><strong>Careful Handling:</strong> Treat tools with respect—they are precision instruments</span></div>
+                    <div class="checklist-item"><span><strong>Gentle Placement:</strong> Set tools down gently rather than dropping or throwing them</span></div>
+                    <div class="checklist-item"><span><strong>Avoid Misuse:</strong> Never use a tool for purposes other than its intended function</span></div>
+                    <div class="checklist-item"><span><strong>Prevent Overloading:</strong> Do not apply excessive force beyond the tool's design capacity</span></div>
+                </div>
+
+                <h3>Routine Maintenance Tasks</h3>
+                <ul>
+                    <li><strong>Cleaning:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Remove dust, dirt, and contamination after each use</li>
+                            <li>Use soft brushes or compressed air for delicate tools</li>
+                            <li>Wipe metal surfaces with appropriate cleaning solutions</li>
+                            <li>Dry thoroughly to prevent rust and corrosion</li>
+                        </ul>
+                    </li>
+                    <li><strong>Lubrication:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Apply light machine oil to moving parts of pliers and cutters</li>
+                            <li>Use manufacturer-recommended lubricants</li>
+                            <li>Wipe excess lubricant to prevent dirt accumulation</li>
+                            <li>Check pivot points regularly for smooth operation</li>
+                        </ul>
+                    </li>
+                    <li><strong>Tightening:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Ensure all screws and fasteners are secure on handles and components</li>
+                            <li>Check for loose pivot bolts on pliers and similar tools</li>
+                            <li>Tighten any loose connections to restore proper function</li>
+                        </ul>
+                    </li>
+                    <li><strong>Simple Repairs:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Replace worn tips on screwdrivers when they become damaged</li>
+                            <li>Repair or replace damaged handles</li>
+                            <li>Restore proper alignment of bent components when possible</li>
+                        </ul>
+                    </li>
+                    <li><strong>Sharpening:</strong>
+                        <ul style="margin-top: 10px;">
+                            <li>Sharpen cutting pliers and similar cutting tools regularly</li>
+                            <li>Restore files and abrasive tools to effectiveness</li>
+                            <li>Use proper sharpening techniques to maintain edge alignment</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h3>Tool Adjustment</h3>
+                <ul>
+                    <li><strong>Proper Adjustment:</strong> Ensure all adjustable components are set correctly to prevent slipping and ineffective use.</li>
+                    <li><strong>Grip and Hold:</strong> Adjust tool grips and handles to fit comfortably and securely in your hand.</li>
+                    <li><strong>Jaw Alignment:</strong> For pliers and similar tools, verify jaws are properly aligned for secure gripping.</li>
+                    <li><strong>Tension Settings:</strong> Where applicable, adjust tool tension to manufacturer specifications.</li>
+                </ul>
+
+                <h3>Safe Storage Practices</h3>
+                <div class="checklist">
+                    <div class="checklist-item"><span><strong>Organized Toolbox:</strong> Store tools in a properly organized toolbox or carrying case</span></div>
+                    <div class="checklist-item"><span><strong>Wall Racks:</strong> Use pegboards or wall-mounted racks for frequently used tools</span></div>
+                    <div class="checklist-item"><span><strong>Climate Control:</strong> Store tools in dry, temperature-controlled areas to prevent rust</span></div>
+                    <div class="checklist-item"><span><strong>Manufacturer Specs:</strong> Follow manufacturer recommendations for storage conditions</span></div>
+                    <div class="checklist-item"><span><strong>Protection:</strong> Use tool bags, cases, or wrapping to protect sharp and fragile tools</span></div>
+                    <div class="checklist-item"><span><strong>Accessibility:</strong> Store frequently used tools in easily accessible locations</span></div>
+                    <div class="checklist-item"><span><strong>Labeling:</strong> Clearly label tool locations for inventory management and quick access</span></div>
+                    <div class="checklist-item"><span><strong>Security:</strong> Secure valuable or specialized tools to prevent loss or theft</span></div>
+                </div>
+
+                <h3>Storage Recommendations by Tool Type</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tool Type</th>
+                            <th>Storage Method</th>
+                            <th>Special Considerations</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Screwdrivers</strong></td>
+                            <td>Toolbox slots, wall rack</td>
+                            <td>Keep tips protected; avoid grouping in ways that cause tip damage</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Pliers/Cutters</strong></td>
+                            <td>Toolbox compartments, wall hooks</td>
+                            <td>Apply light oil; store in open position to prevent jaw deformation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tweezers/Picks</strong></td>
+                            <td>Protective cases, compartments</td>
+                            <td>Store carefully to prevent bending; keep tips protected</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Multimeter</strong></td>
+                            <td>Padded case, dedicated drawer</td>
+                            <td>Store in protective case to prevent damage; keep probes organized</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Files/Abrasives</strong></td>
+                            <td>Wooden rack with handles</td>
+                            <td>Hang individually to prevent cross-filing damage</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="success-box">
+                    ✓ A maintenance routine that emphasizes careful handling, regular upkeep, and proper storage ensures tools remain effective and safe throughout their service life.
+                </div>
+            </section>
+
+            <!-- Summary -->
+            <section id="summary">
+                <div class="summary-section">
+                    <h2><span class="section-number">Sum</span>Summary</h2>
+                    
+                    <h3>Key Takeaways</h3>
+                    <ul>
+                        <li><strong>Hand Tool Essentiality:</strong> Hand tools are indispensable for professional computer systems servicing, enabling effective repairs, maintenance, and component management.</li>
+                        <li><strong>Planning & Preparation:</strong> Success depends on thorough task planning, accurate tool selection, and organized workspace preparation.</li>
+                        <li><strong>Tool Readiness:</strong> Regular inspection, proper maintenance reporting, and inventory management ensure tools are always safe and functional.</li>
+                        <li><strong>Safe Operation:</strong> Correct tool use, appropriate PPE, and vigilant malfunction monitoring prevent accidents and component damage.</li>
+                        <li><strong>Maintenance Discipline:</strong> Ongoing care through cleaning, lubrication, tightening, repair, and proper storage extends tool lifespan and ensures reliability.</li>
+                    </ul>
+
+                    <h3>The Maintenance Cycle</h3>
+                    <p>
+                        Tool maintenance involves a continuous cycle of:
+                    </p>
+                    <ul>
+                        <li><strong>Cleaning</strong> to remove contaminants</li>
+                        <li><strong>Lubrication</strong> to ensure smooth operation</li>
+                        <li><strong>Tightening</strong> to maintain structural integrity</li>
+                        <li><strong>Repairs</strong> to address wear and damage</li>
+                        <li><strong>Sharpening</strong> to restore cutting effectiveness</li>
+                        <li><strong>Proper Storage</strong> to prevent deterioration</li>
+                    </ul>
+
+                    <h3>Professional Standard</h3>
+                    <p>
+                        Tool maintenance practices reflect your professional standards and commitment to excellence. Well-maintained tools contribute to a hazard-free work environment, efficient service delivery, and customer satisfaction.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <section id="conclusion">
+                <div class="conclusion">
+                    <h2>Conclusion</h2>
+                    
+                    <p>
+                        Hand tools are the foundation of professional computer systems servicing. From the smallest tweezers to the most complex multimeter, each tool serves a critical function in diagnosing, repairing, and maintaining computer hardware.
+                    </p>
+
+                    <p>
+                        By mastering the four core competencies—<strong>planning and preparing for tasks</strong>, <strong>preparing tools for use</strong>, <strong>using tools safely and appropriately</strong>, and <strong>maintaining tools effectively</strong>—you establish yourself as a professional technician capable of delivering high-quality service.
+                    </p>
+
+                    <p>
+                        Remember: <strong>Investing in quality tools, learning their proper use, and maintaining them diligently is an investment in your professional capability, your safety, and the satisfaction of every customer you serve.</strong>
+                    </p>
+
+                    <p style="margin-top: 30px; font-weight: 600;">
+                        Master these skills. Use these tools professionally. Build a reputation for excellence.
+                    </p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><strong>Source:</strong> TESDA Module 5 – Using Hand Tools</p>
+            <p><strong>Authority:</strong> Technical Education and Skills Development Authority (TESDA)</p>
+            <p>Learning Objectives: LO 1.1 (Planning & Preparation) | LO 1.2 (Tool Preparation) | LO 1.3 (Tool Use & Safety) | LO 1.4 (Tool Maintenance)</p>
+            <p>For use in professional training, self-study, and competency assessment in computer systems servicing.</p>
+            <p style="margin-top: 20px; opacity: 0.7;">© TESDA Training Material | Last Updated: 2024</p>
+        </footer>
+    </div>
+</body>
+</html>
